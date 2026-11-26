@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pêndulo Duplo — Simulação Física em Tempo Real</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <main class="stage-panel">
+      <canvas id="pendulum-canvas" aria-label="Simulação visual do pêndulo duplo"></canvas>
+
+      <div class="hud-overlay" aria-live="polite">
+        <div class="hud-badge">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Em execução</span>
+        </div>
+        <div class="hud-metrics">
+          <span><strong>T</strong> <em id="metric-kinetic">0.00</em> J</span>
+          <span><strong>V</strong> <em id="metric-potential">0.00</em> J</span>
+          <span><strong>E</strong> <em id="metric-total">0.00</em> J</span>
+          <span><strong>θ₁</strong> <em id="metric-theta1">0.0°</em></span>
+          <span><strong>θ₂</strong> <em id="metric-theta2">0.0°</em></span>
+        </div>
+      </div>
+
+      <p class="interaction-hint">Dica: clique e arraste qualquer massa no canvas para definir uma nova posição inicial.</p>
+    </main>
+
+    <aside class="controls-panel">
+      <header class="panel-header">
+        <h1>Pêndulo Duplo</h1>
+        <p>Integrador RK4 · Mecânica Lagrangiana</p>
+      </header>
+
+      <section class="button-row">
+        <button id="btn-toggle" class="btn btn-primary" type="button">Pausar</button>
+        <button id="btn-reset" class="btn btn-secondary" type="button">Reiniciar</button>
+        <button id="btn-clear-trail" class="btn btn-ghost" type="button">Limpar rastro</button>
+      </section>
+
+      <section class="control-group">
+        <h2>Parâmetros Físicos</h2>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Massa 1 (m₁)</span>
+            <output id="val-m1">1.0 kg</output>
+          </div>
+          <input id="input-m1" type="range" min="0.2" max="5" step="0.1" value="1.0" />
+        </label>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Massa 2 (m₂)</span>
+            <output id="val-m2">1.0 kg</output>
+          </div>
+          <input id="input-m2" type="range" min="0.2" max="5" step="0.1" value="1.0" />
+        </label>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Comprimento 1 (L₁)</span>
+            <output id="val-l1">1.20 m</output>
+          </div>
+          <input id="input-l1" type="range" min="0.4" max="2.0" step="0.05" value="1.2" />
+        </label>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Comprimento 2 (L₂)</span>
+            <output id="val-l2">1.20 m</output>
+          </div>
+          <input id="input-l2" type="range" min="0.4" max="2.0" step="0.05" value="1.2" />
+        </label>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Gravidade (g)</span>
+            <output id="val-g">9.81 m/s²</output>
+          </div>
+          <input id="input-g" type="range" min="1" max="25" step="0.01" value="9.81" />
+        </label>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Amortecimento</span>
+            <output id="val-damping">0.000</output>
+          </div>
+          <input id="input-damping" type="range" min="0" max="0.2" step="0.002" value="0" />
+        </label>
+      </section>
+
+      <section class="control-group">
+        <h2>Simulação & Visualização</h2>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Velocidade do tempo</span>
+            <output id="val-speed">1.00x</output>
+          </div>
+          <input id="input-speed" type="range" min="0.1" max="2.0" step="0.05" value="1.0" />
+        </label>
+
+        <label class="slider-field">
+          <div class="slider-header">
+            <span>Tamanho do rastro</span>
+            <output id="val-trail">350 pts</output>
+          </div>
+          <input id="input-trail" type="range" min="0" max="1000" step="25" value="350" />
+        </label>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
